@@ -48,3 +48,14 @@ CREATE TABLE jurnal (
   durata_ms INT NOT NULL,
   creat_la DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+
+-- Laboratorul 6: conturile. Coloana se numeste parola_hash pentru ca nu contine niciodata o parola.
+DROP TABLE IF EXISTS utilizatori;
+
+CREATE TABLE utilizatori (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  parola_hash VARCHAR(255) NOT NULL,
+  creat_la DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
